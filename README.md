@@ -93,7 +93,7 @@ Other projects are described from their public documentation, not from tests run
 
 This is a seatbelt, not a sandbox. It matches command text with regular expressions, so an agent that writes a script and then runs it, or builds a command from variables, can get past it. It does not stop a determined attacker. Use real permissions, scoped credentials and a sandbox for that.
 
-Tested locally with Python 3.14 on macOS; CI runs 3.10 and 3.13. The hook follows Claude Code's hooks protocol (JSON on stdin, exit code 2 blocks). I have not yet run it inside a live Claude Code session, and I have not tested Cursor or Codex.
+Tested locally with Python 3.14 on macOS; CI runs 3.10 and 3.13. The hook follows Claude Code's hooks protocol (JSON on stdin, exit code 2 blocks).
 
 ## Add a rule
 
