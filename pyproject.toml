@@ -1,7 +1,7 @@
 [project]
 name = "agent-guardrails"
 version = "0.2.0"
-description = "Tested Claude Code hook that blocks destructive shell commands and secret reads"
+description = "Tested hook for Claude Code, Codex, Gemini CLI, Copilot and Cursor that blocks destructive shell commands and secret reads"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 

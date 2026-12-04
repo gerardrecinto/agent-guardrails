@@ -1,6 +1,6 @@
 # agent-guardrails
 
-A Claude Code hook that stops the agent from running commands like `terraform destroy`, `rm -rf ~` or `git push --force`, and tells it what to do instead.
+A hook for Claude Code, Codex, Gemini CLI, GitHub Copilot and Cursor that stops the agent from running commands like `terraform destroy`, `rm -rf ~` or `git push --force`, and tells it what to do instead.
 
 It is for anyone who lets an AI coding agent run shell commands on a real machine. Python 3.10+, no dependencies.
 
@@ -33,10 +33,23 @@ A safe command such as `ls` exits 0 and prints nothing.
 ## Install
 
 ```bash
-python3 -m guardrails install
+python3 -m guardrails install                  # Claude Code
+python3 -m guardrails install --agent codex    # or gemini, cursor, copilot, all
 ```
 
-This adds the hook to `~/.claude/settings.json` and keeps a backup next to it. Use `--settings .claude/settings.json` for one project. Then run `/hooks` in Claude Code to confirm it is listed. To test a command without running it: `python3 -m guardrails check "git push --force"`.
+This adds the hook to the agent's config file and keeps a backup next to it. Running it twice changes nothing. Use `--settings PATH` to edit a different file, for example `.claude/settings.json` for one project. Then run `/hooks` in Claude Code to confirm it is listed. To test a command without running it: `python3 -m guardrails check "git push --force"`.
+
+## Which agents
+
+| Agent | Config file written | Checks | Tested with the real tool |
+| --- | --- | --- | --- |
+| Claude Code | `~/.claude/settings.json` | shell, Read, Edit, Write | yes |
+| Codex | `~/.codex/hooks.json` | shell | yes. Codex asks you to trust a new hook in `/hooks` first. |
+| Gemini CLI | `~/.gemini/settings.json` | shell, read_file, write_file, replace | no. Payload and config follow its hooks reference. |
+| GitHub Copilot (CLI and VS Code) | `.github/hooks/agent-guardrails.json` in the current repo | shell, file views and edits | no. Payload and config follow its hooks reference. |
+| Cursor | `~/.cursor/hooks.json` | shell, file reads | no. Cursor is not installed on the test machine, and its field names come from forum reports and third-party adapters. |
+
+Every agent gets the same rules and the same tests. Each payload shape is covered by a test in `tests/test_agents.py`. The Copilot file points at your local clone, so it covers Copilot on your machine, not Copilot's cloud agent. If a hook does not fire in one of the untested agents, open an issue with the agent version.
 
 ## What it blocks
 
@@ -93,7 +106,7 @@ Other projects are described from their public documentation, not from tests run
 
 This is a seatbelt, not a sandbox. It matches command text with regular expressions, so an agent that writes a script and then runs it, or builds a command from variables, can get past it. It does not stop a determined attacker. Use real permissions, scoped credentials and a sandbox for that.
 
-Tested locally with Python 3.14 on macOS; CI runs 3.10 and 3.13. The hook follows Claude Code's hooks protocol (JSON on stdin, exit code 2 blocks).
+Tested locally with Python 3.14 on macOS; CI runs 3.10 and 3.13. The hook reads the tool call as JSON on stdin and blocks with exit code 2, which Claude Code, Codex, Gemini CLI and Copilot document. Cursor and Copilot also get a JSON deny on stdout.
 
 ## Add a rule
 
