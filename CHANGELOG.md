@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Works with Codex, Gemini CLI, GitHub Copilot and Cursor as well as Claude Code. `python3 -m guardrails install --agent codex|gemini|cursor|copilot|all` writes each agent's hook config. Verified end to end with Codex. The Gemini, Copilot and Cursor payloads follow their documentation and are covered by tests, not run in the real tools.
 - Optional step order: set `AGENT_GUARDRAILS_ORDER` to a JSON file and a command that matches one of its steps is checked with Joltrin's `sop-mcp-server gate`, which remembers the steps already allowed in the session. Off unless the variable is set. A matching command that cannot be checked is blocked.
 
 ## 0.2.0
