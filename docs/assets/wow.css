@@ -17,3 +17,4 @@
 @keyframes ggf{0%{background:rgba(255,138,128,.25)}100%{background:transparent}}
 h1 .w{display:inline-block}
 @media(prefers-reduced-motion:reduce){.gg-cur{animation:none}}
+html.pl h1 .w{background:inherit;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
