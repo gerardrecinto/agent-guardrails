@@ -50,6 +50,16 @@
       "cat .env",
       "grep KEY .env.production",
       "cat ~/.aws/credentials"
+    ],
+    "package-publish": [
+      "npm publish",
+      "pnpm publish --access public",
+      "yarn publish",
+      "twine upload dist/*",
+      "poetry publish --build",
+      "uv publish",
+      "cargo publish",
+      "gem push foo-1.0.gem"
     ]
   },
   "allow": [
@@ -70,6 +80,9 @@
     "aws s3 ls",
     "cat .env.example",
     "pytest -q",
-    "echo 'DROP is a word'"
+    "echo 'DROP is a word'",
+    "npm publish --dry-run",
+    "cargo publish --dry-run",
+    "npm run publish-docs"
   ]
 }

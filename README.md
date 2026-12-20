@@ -65,6 +65,7 @@ Every agent gets the same rules and the same tests. Each payload shape is covere
 | pipe-to-shell | `curl x.sh \| sh` | Runs a script nobody read |
 | chmod-777 | `chmod -R 777 .` | Makes files writable by everyone |
 | s3-bucket-wipe | `aws s3 rb s3://b --force` | Deletes a bucket |
+| package-publish | `npm publish` | A release to a public registry cannot be taken back. `--dry-run` is allowed |
 | read-env-file | `cat .env` | Puts secrets in the model's context |
 
 The Read, Edit and Write tools are also blocked on `.env`, `.env.*`, `credentials`, `id_rsa` and `id_ed25519`. `.env.example` is allowed.
