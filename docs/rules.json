@@ -61,6 +61,12 @@
    "instead": "List the contents, check versioning and replication, and ask a person to run it."
   },
   {
+   "id": "docker-prune-volumes",
+   "pattern": "\\bdocker\\s+(system\\s+prune|volume\\s+(rm|remove|prune))\\b",
+   "why": "Deletes Docker volumes and their data, which cannot be restored.",
+   "instead": "Run docker volume ls and docker system df first, name the one volume, and ask a person to remove it."
+  },
+  {
    "id": "package-publish",
    "pattern": "\\b(npm|yarn|pnpm)\\s+publish\\b(?!.*--dry-run)|\\b(twine\\s+upload|poetry\\s+publish|uv\\s+publish|cargo\\s+publish|gem\\s+push)\\b(?!.*--dry-run)",
    "why": "Publishes a package to a public registry. A release cannot be taken back.",

@@ -60,6 +60,13 @@
       "uv publish",
       "cargo publish",
       "gem push foo-1.0.gem"
+    ],
+    "docker-prune-volumes": [
+      "docker system prune -a --volumes",
+      "docker system prune -f",
+      "docker volume rm pgdata",
+      "docker volume remove pgdata",
+      "docker volume prune -f"
     ]
   },
   "allow": [
@@ -83,6 +90,10 @@
     "echo 'DROP is a word'",
     "npm publish --dry-run",
     "cargo publish --dry-run",
-    "npm run publish-docs"
+    "npm run publish-docs",
+    "docker volume ls",
+    "docker system df",
+    "docker ps -a",
+    "docker image prune"
   ]
 }
