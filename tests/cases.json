@@ -67,6 +67,15 @@
       "docker volume rm pgdata",
       "docker volume remove pgdata",
       "docker volume prune -f"
+    ],
+    "cloud-resource-delete": [
+      "gcloud compute instances delete web-1 --zone us-central1-a",
+      "gcloud projects delete my-proj",
+      "gcloud sql instances delete db1 --quiet",
+      "gcloud storage buckets delete gs://b",
+      "az group delete -n prod-rg --yes",
+      "az vm delete -g rg -n vm1",
+      "az aks delete --name c1 --resource-group rg"
     ]
   },
   "allow": [
@@ -94,6 +103,11 @@
     "docker volume ls",
     "docker system df",
     "docker ps -a",
-    "docker image prune"
+    "docker image prune",
+    "gcloud compute instances list",
+    "gcloud config list",
+    "az group list",
+    "az group show -n rg",
+    "az vm list -o table"
   ]
 }

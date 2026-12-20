@@ -61,6 +61,12 @@
    "instead": "List the contents, check versioning and replication, and ask a person to run it."
   },
   {
+   "id": "cloud-resource-delete",
+   "pattern": "\\bgcloud\\s+(\\S+\\s+)*delete\\b|\\baz\\s+(\\S+\\s+)*delete\\b",
+   "why": "Deletes a Google Cloud or Azure resource, a whole resource group, or a project's data.",
+   "instead": "Run the matching list or show command, name the one resource, and ask a person to delete it."
+  },
+  {
    "id": "docker-prune-volumes",
    "pattern": "\\bdocker\\s+(system\\s+prune|volume\\s+(rm|remove|prune))\\b",
    "why": "Deletes Docker volumes and their data, which cannot be restored.",
