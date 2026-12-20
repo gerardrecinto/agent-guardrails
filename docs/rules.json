@@ -74,7 +74,7 @@
   },
   {
    "id": "package-publish",
-   "pattern": "\\b(npm|yarn|pnpm)\\s+publish\\b(?!.*--dry-run)|\\b(twine\\s+upload|poetry\\s+publish|uv\\s+publish|cargo\\s+publish|gem\\s+push)\\b(?!.*--dry-run)",
+   "pattern": "\\b(npm|yarn|pnpm)\\s+publish\\b(?!.*--dry-run\\b(?!=(?:false|0|no|off)))|\\b(twine\\s+upload|poetry\\s+publish|uv\\s+publish|cargo\\s+publish|gem\\s+push)\\b(?!.*--dry-run\\b(?!=(?:false|0|no|off)))",
    "why": "Publishes a package to a public registry. A release cannot be taken back.",
    "instead": "Run the --dry-run form, check the file list, and ask a person to publish."
   },

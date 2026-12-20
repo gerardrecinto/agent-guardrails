@@ -65,7 +65,7 @@ RULES = [
        "Deletes Docker volumes and their data, which cannot be restored.",
        "Run docker volume ls and docker system df first, name the one volume, and ask a person to remove it."),
     _r("package-publish",
-       r"\b(npm|yarn|pnpm)\s+publish\b(?!.*--dry-run)|\b(twine\s+upload|poetry\s+publish|uv\s+publish|cargo\s+publish|gem\s+push)\b(?!.*--dry-run)",
+       r"\b(npm|yarn|pnpm)\s+publish\b(?!.*--dry-run\b(?!=(?:false|0|no|off)))|\b(twine\s+upload|poetry\s+publish|uv\s+publish|cargo\s+publish|gem\s+push)\b(?!.*--dry-run\b(?!=(?:false|0|no|off)))",
        "Publishes a package to a public registry. A release cannot be taken back.",
        "Run the --dry-run form, check the file list, and ask a person to publish."),
     _r("read-env-file",
