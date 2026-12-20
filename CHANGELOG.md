@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `package-publish` no longer treats `--dry-run=false` as a dry run.
 - New rule `cloud-resource-delete`: blocks any `gcloud ... delete` and `az ... delete`, including `az group delete`. List, show and config commands stay allowed.
 - New rule `docker-prune-volumes`: blocks `docker system prune`, `docker volume rm` and `docker volume prune`. `docker volume ls` and `docker system df` stay allowed.
 - New rule `package-publish`: blocks `npm`, `yarn` and `pnpm publish`, `twine upload`, `poetry publish`, `uv publish`, `cargo publish` and `gem push`. Dry runs are allowed.

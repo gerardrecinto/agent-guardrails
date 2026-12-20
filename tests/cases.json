@@ -59,7 +59,9 @@
       "poetry publish --build",
       "uv publish",
       "cargo publish",
-      "gem push foo-1.0.gem"
+      "gem push foo-1.0.gem",
+      "npm publish --dry-run=false",
+      "cargo publish --dry-run=0"
     ],
     "docker-prune-volumes": [
       "docker system prune -a --volumes",
@@ -108,6 +110,7 @@
     "gcloud config list",
     "az group list",
     "az group show -n rg",
-    "az vm list -o table"
+    "az vm list -o table",
+    "npm publish --dry-run=true"
   ]
 }
