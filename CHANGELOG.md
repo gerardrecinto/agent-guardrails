@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New rule `cloud-resource-delete`: blocks any `gcloud ... delete` and `az ... delete`, including `az group delete`. List, show and config commands stay allowed.
 - New rule `docker-prune-volumes`: blocks `docker system prune`, `docker volume rm` and `docker volume prune`. `docker volume ls` and `docker system df` stay allowed.
 - New rule `package-publish`: blocks `npm`, `yarn` and `pnpm publish`, `twine upload`, `poetry publish`, `uv publish`, `cargo publish` and `gem push`. Dry runs are allowed.
 - Works with Codex, Gemini CLI, GitHub Copilot and Cursor as well as Claude Code. `python3 -m guardrails install --agent codex|gemini|cursor|copilot|all` writes each agent's hook config. Verified end to end with Codex. The Gemini, Copilot and Cursor payloads follow their documentation and are covered by tests, not run in the real tools.
